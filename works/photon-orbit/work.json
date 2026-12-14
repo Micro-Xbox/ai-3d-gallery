@@ -1,0 +1,16 @@
+{
+  "number": 1,
+  "title": "光子环",
+  "english": "Photon Orbit",
+  "intro": "沿着弯曲的光路，掠过黑洞与炽热的吸积盘。",
+  "description": "从斜上方靠近黑洞，直到吸积盘缩成一道金线。黑洞上下的两道弧光，来自盘面背后绕行而来的光。切换至交互模式，拖动视角，观察同一片星空如何在引力透镜中拉长、翻转。",
+  "technology": ["Three.js", "WebGL 2", "GLSL"],
+  "duration": "00:16",
+  "format": "1920 × 1080 · 24 FPS",
+  "images": ["view-0180.webp", "view-0007.webp", "view-0294.webp"],
+  "video": "Orbit.mp4",
+  "original": "Photon.mp4",
+  "interactive": "Photon.html",
+  "project": "Photon-source.zip",
+  "project_label": "完整源码与构建脚本"
+}
