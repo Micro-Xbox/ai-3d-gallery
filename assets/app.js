@@ -10,9 +10,22 @@ for(const modal of document.querySelectorAll('dialog')){
 }
 if(find('.hero')){
   const shots=Array.from(document.querySelectorAll('.still'));
+  const previews=Array.from(document.querySelectorAll('.preview'));
+  const cinema=find('#cinema'),player=cinema.querySelector('video');
   let pos=0;
   function change(by){
     pos=(pos+shots.length+by)%shots.length;
+    const work=previews[pos],title=work.querySelector('strong').textContent;
+    find('.copy h1').textContent=title;
+    find('.latin').textContent=work.dataset.en;
+    find('.copy p').textContent=work.dataset.intro;
+    find('.btn').href=work.href;
+    player.src=work.dataset.video;
+    player.poster=work.querySelector('img').src;
+    cinema.setAttribute('aria-label',title);
+    previews.forEach((a,i)=>a.setAttribute('aria-current',String(i===pos)));
+    const rail=work.parentElement;
+    rail.scrollLeft=work.offsetLeft-(rail.clientWidth-work.offsetWidth)/2;
     shots.forEach((s,i)=>s.classList.toggle('active',i===pos));
     find('#num').textContent=String(pos+1).padStart(2,'0');
   }
@@ -23,7 +36,7 @@ if(find('.hero')){
       if(!find('dialog[open]')&&['ArrowLeft','ArrowRight'].includes(e.key))change(e.key==='ArrowLeft'?-1:1);
     });
     let start;
-    find('.hero').addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
+    find('.hero').addEventListener('touchstart',e=>{start=e.target.closest('.previews')||e.touches.length!==1?null:e.touches[0]},{passive:true});
     find('.hero').addEventListener('touchend',e=>{
       if(!start)return;
       const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
