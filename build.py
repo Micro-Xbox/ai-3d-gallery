@@ -18,7 +18,9 @@ for folder in sorted((root/'works').iterdir()):
     assert isinstance(w['images'],list) and w['images'] and isinstance(w['technology'],list)
     for path in folder.rglob('*'):
         assert not path.is_symlink(), path
-    for file in [w['video'], w['original'], w['project'], *w['images']] + ([w['interactive']] if w.get('interactive') else []):
+    for item in w.get('downloads', []):
+        assert isinstance(item['label'],str) and item['label'].strip()
+    for file in [item['file'] for item in w.get('downloads', [])] + [w['video'], w['original'], w['project'], *w['images']] + ([w['interactive']] if w.get('interactive') else []):
         assert all(re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9._-]*',segment) for segment in file.split('/')), file
         assert file!='index.html' and (folder/file).is_file() and (folder/file).stat().st_size, file
     assert not (folder/'index.html').exists(), 'index.html is generated; use scene.html for your experience'
@@ -90,6 +92,7 @@ for w in works:
     <div class="details"><section><small>EXHIBIT &nbsp; / &nbsp; {w['id']}</small>
     <h2>作品说明</h2><p>{e(w['description'])}</p><p class="tech">{tags(w)}</p></section>
     <section><h2>文件下载</h2>{download(w,w['original'],'原版影片')}{download(w,w['project'],w.get('project_label','工程文件'))}
+    {''.join(download(w,item['file'],item['label']) for item in w.get('downloads', []))}
     {download(w,inter,'离线交互网页') if inter else ''}</section></div></article>'''
     (out/'index.html').write_text(page(body,w['title']+' | '+w['english'],w['description'],'../../'))
 print('Built:',', '.join(w['slug'] for w in works))

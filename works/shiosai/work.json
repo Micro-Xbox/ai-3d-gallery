@@ -1,0 +1,20 @@
+{
+  "number": 2,
+  "title": "潮騒",
+  "english": "Shiosai",
+  "intro": "在樱花与海风之间，等一班开往黄昏的列车。",
+  "description": "从庭院走进和室，看电车穿过海湾。傍晚，纸灯亮起，夕阳的倒影从海面一路延伸到茶桌。影片由 Blender 场景的 Cycles 渲染、深度视差和分层动画合成。切换到交互体验，拖动分界线对照午后与黄昏，也可以放大查看庭院和廊下的细节。",
+  "technology": ["Blender", "Cycles"],
+  "duration": "00:14",
+  "format": "1280 × 640 · 24 FPS",
+  "images": ["Evening.webp","Noon.webp","Exterior.webp","Veranda.webp"],
+  "video": "Shiosai.mp4",
+  "original": "Shiosai.mp4",
+  "interactive": "Light.html",
+  "project": "Shiosai.zip",
+  "project_label": "双版 Blender 工程与原图",
+  "downloads": [
+    {"file":"Editing.zip","label":"分层素材与后期脚本"},
+    {"file":"Guide.md","label":"工程说明"}
+  ]
+}

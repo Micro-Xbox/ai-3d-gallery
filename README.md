@@ -1,6 +1,6 @@
 # 弧光 · ARC GALLERY
 
-[展厅](https://micro-xbox.github.io/ai-3d-gallery/) · [光子环](https://micro-xbox.github.io/ai-3d-gallery/works/photon-orbit/)
+[展厅](https://micro-xbox.github.io/ai-3d-gallery/) · [潮騒](https://micro-xbox.github.io/ai-3d-gallery/works/shiosai/) · [光子环](https://micro-xbox.github.io/ai-3d-gallery/works/photon-orbit/)
 
 站点仅依赖 GitHub Pages 托管的静态文件。Python 3.10+ 标准库生成页面。GitHub Actions 在每次推送至 main 时构建并发布。拉取请求只做构建检查。
 
@@ -25,3 +25,5 @@ python3 -m http.server 8080 --directory _site
 每件作品使用独立目录并一次提交完整文件。发布检查通过 Git 历史核对旧文件，修改或删除会中止部署并保留最后一次正常发布。可将报错文件从提示的提交恢复并提交修复。新版作品请使用新目录和新编号。修改公共外观请编辑 assets 或 build.py。
 
 避免单文件接近 GitHub 的 100 MiB Git 限制，留意 Pages 站点 1 GB 的发布容量。光子环的原始 1080p 视频原样归档，页面默认播放较轻的 720p 版本。源码 ZIP 内含 Three.js 许可证和构建说明。没有使用需要后台程序的预览服务。
+
+可选 downloads 列表支持补充工程说明、分层文件等下载项。每项包含 file 和 label，可参考 works/shiosai/work.json。
