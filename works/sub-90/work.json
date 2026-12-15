@@ -1,0 +1,46 @@
+{
+  "number": 3,
+  "title": "九十秒以内",
+  "english": "SUB 90",
+  "intro": "滨海湾，夜。16 号只有一圈机会，必须跑进九十秒。",
+  "description": "驶过安德逊桥，差距已扩大到 314 毫秒。下一道发夹弯，16 号能把时间追回来吗？这部虚构的夜赛短片以 Ferrari SF-24 和 2024 年新加坡街道赛为原型。62 个镜头由自写的三维渲染器逐帧生成，引擎声跟随挡位和转速变化。配乐与工程师台词为本片创作，英语无线电使用合成声线。切换到交互体验，可旋转整车、放大前翼或进入座舱近景。",
+  "technology": [
+    "C++",
+    "Embree 4",
+    "Three.js"
+  ],
+  "duration": "01:52",
+  "format": "1920 × 1080 · 60 FPS · 立体声",
+  "images": [
+    "Titanium.webp",
+    "Apex.webp",
+    "Slipstream.webp",
+    "Line.webp"
+  ],
+  "video": "Sub90-Stream.mp4",
+  "original": "Sub90.mp4",
+  "interactive": "SF24.html",
+  "project": "Sub90.blend",
+  "project_label": "整车及赛道动画工程",
+  "downloads": [
+    {
+      "file": "Sub90-4K.zip",
+      "label": "四张 4K 剧照"
+    },
+    {
+      "file": "Sub90-Source.zip",
+      "label": "完整源码、分轨与母带"
+    },
+    {
+      "file": "Review.zip",
+      "label": "四轮盲评原始记录"
+    },
+    {
+      "file": "Guide.md",
+      "label": "制作与编辑说明"
+    }
+  ],
+  "segmented": {
+    "Sub90.mp4": "dd0a7718a7736fa99dc65374f040c2a0d357f5ce4302931341239d1a74ec50e0"
+  }
+}

@@ -5,6 +5,26 @@ import hashlib, json, re, shutil, sys
 
 root = Path(__file__).resolve().parent
 dest = root / '_site'
+def unpack_media(folder, output, manifest):
+    """Publish an ordinary, seekable media file from Git-sized chunks."""
+    for name, digest in manifest.items():
+        if not re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9._-]*\.mp4', name):
+            sys.exit(f'Invalid media name {name}')
+        pieces = sorted((folder/'_parts'/name).glob('*.part'))
+        if not pieces or (output/name).exists():
+            sys.exit(f'Missing or duplicate media: {name}')
+        check = hashlib.sha256()
+        with (output/name).open('xb') as dst:
+            for i, part in enumerate(pieces):
+                if part.name != f'{i:03d}.part':
+                    sys.exit(f'Incomplete sequence for {name}')
+                with part.open('rb') as source:
+                    while data := source.read(1024*1024):
+                        dst.write(data)
+                        check.update(data)
+        if check.hexdigest() != digest:
+            sys.exit(f'Media checksum mismatch: {name}')
+
 works = []
 for folder in sorted((root/'works').iterdir()):
     if folder.name.startswith('.'): continue
@@ -22,7 +42,9 @@ for folder in sorted((root/'works').iterdir()):
         assert isinstance(item['label'],str) and item['label'].strip()
     for file in [item['file'] for item in w.get('downloads', [])] + [w['video'], w['original'], w['project'], *w['images']] + ([w['interactive']] if w.get('interactive') else []):
         assert all(re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9._-]*',segment) for segment in file.split('/')), file
-        assert file!='index.html' and (folder/file).is_file() and (folder/file).stat().st_size, file
+        assert file!='index.html', file
+        if file not in w.get('segmented',{}):
+            assert (folder/file).is_file() and (folder/file).stat().st_size, file
     assert not (folder/'index.html').exists(), 'index.html is generated; use scene.html for your experience'
     w['slug']=folder.name
     w['id']=f"{w['number']:03}"
@@ -85,7 +107,12 @@ def download(w,file,label):
     return f'<a download class="file" href="{file}">{e(label)} <small>{Path(file).suffix[1:].upper()} · {value}</small>{icon("download")}</a>'
 for w in works:
     out=dest/w['url']
-    shutil.copytree(w['path'],out)
+    if w.get('segmented'):
+        shutil.copytree(w['path'],out,ignore=shutil.ignore_patterns('_parts'))
+        unpack_media(w['path'],out,w['segmented'])
+        w['path']=out
+    else:
+        shutil.copytree(w['path'],out)
     inter=w.get('interactive')
     mode=f'<button id="live" aria-pressed="false">{icon("cube")} 交互体验</button>' if inter else ''
     alt=f'<a class="solo" href="{inter}" target="_blank" rel="noopener">独立打开 {icon("diag")}</a>' if inter else ''

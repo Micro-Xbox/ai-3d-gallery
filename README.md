@@ -1,6 +1,6 @@
 # 弧光 · ARC GALLERY
 
-[展厅](https://micro-xbox.github.io/ai-3d-gallery/) · [潮騒](https://micro-xbox.github.io/ai-3d-gallery/works/shiosai/) · [光子环](https://micro-xbox.github.io/ai-3d-gallery/works/photon-orbit/)
+[展厅](https://micro-xbox.github.io/ai-3d-gallery/) · [九十秒以内](https://micro-xbox.github.io/ai-3d-gallery/works/sub-90/) · [潮騒](https://micro-xbox.github.io/ai-3d-gallery/works/shiosai/) · [光子环](https://micro-xbox.github.io/ai-3d-gallery/works/photon-orbit/)
 
 站点仅依赖 GitHub Pages 托管的静态文件。Python 3.10+ 标准库生成页面。GitHub Actions 在每次推送至 main 时构建并发布。拉取请求只做构建检查。
 
@@ -27,3 +27,5 @@ python3 -m http.server 8080 --directory _site
 避免单文件接近 GitHub 的 100 MiB Git 限制，留意 Pages 站点 1 GB 的发布容量。光子环的原始 1080p 视频原样归档，页面默认播放较轻的 720p 版本。源码 ZIP 内含 Three.js 许可证和构建说明。没有使用需要后台程序的预览服务。
 
 可选 downloads 列表支持补充工程说明、分层文件等下载项。每项包含 file 和 label，可参考 works/shiosai/work.json。
+
+《九十秒以内》的完整下载版超过 Git 单文件限制，存放于 works/sub-90/_parts。work.json 的 segmented 字段以成片文件名为键、原始 MP4 的 SHA-256 为值。构建时按从 000.part 开始的顺序合并，并校验完整文件。GitHub Pages 实际提供可拖动、可直接下载的单个 MP4。网页播放版使用相同帧率、画幅与片长，降低网络流量。
