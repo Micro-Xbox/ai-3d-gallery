@@ -1,0 +1,44 @@
+name: Store the verified SKYFALL masters
+on:
+  push:
+    branches: [skyfall-delivery]
+    paths: ['checks/*.sha256']
+
+permissions:
+  contents: write
+jobs:
+  upload:
+    if: github.repository == 'Micro-Xbox/ai-3d-gallery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Reassemble, verify and upload missing files to the SKYFALL draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/499610672")
+          jq -e '.tag_name == "skyfall-004" and .draft == true' <<<"$release" >/dev/null
+          mkdir -p output
+          for file in F-35A.glb Su-57.glb Skyfall.blend Skyfall-4K.zip Skyfall-Source.zip Skyfall.mp4; do
+            manifest="checks/$file.sha256"
+            [[ -f "$manifest" ]] || continue
+            expected=$(cat "$manifest")
+            [[ "$expected" =~ ^[a-f0-9]{64}$ ]] || exit 1
+            if jq -e --arg file "$file" '.assets[] | select(.name==$file)' <<<"$release" >/dev/null; then
+              jq -e --arg file "$file" --arg hash "sha256:$expected" '.assets[] | select(.name==$file and .digest==$hash)' <<<"$release"
+              continue
+            fi
+            if [[ -f "$file" ]]; then
+              cp "$file" "output/$file"
+            else
+              cat "parts/$file/"*.part >"output/$file"
+            fi
+            echo "$expected  output/$file" | sha256sum -c -
+            gh release upload skyfall-004 "output/$file" --repo "$GITHUB_REPOSITORY"
+          done
+
