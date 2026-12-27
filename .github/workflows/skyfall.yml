@@ -10,7 +10,7 @@ jobs:
   upload:
     if: github.repository == 'Micro-Xbox/ai-3d-gallery'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -21,8 +21,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/499610672")
-          jq -e '.tag_name == "skyfall-004" and .draft == true' <<<"$release" >/dev/null
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/500139112")
+          jq -e '.tag_name == "skyfall-004-v1" and .draft == true' <<<"$release" >/dev/null
           mkdir -p output
           for file in F-35A.glb Su-57.glb Skyfall.blend Skyfall-4K.zip Skyfall-Source.zip Skyfall.mp4; do
             manifest="checks/$file.sha256"
@@ -39,6 +39,6 @@ jobs:
               cat "parts/$file/"*.part >"output/$file"
             fi
             echo "$expected  output/$file" | sha256sum -c -
-            gh release upload skyfall-004 "output/$file" --repo "$GITHUB_REPOSITORY"
+            gh release upload skyfall-004-v1 "output/$file" --repo "$GITHUB_REPOSITORY"
           done
 
