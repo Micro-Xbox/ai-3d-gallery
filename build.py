@@ -25,6 +25,25 @@ def unpack_media(folder, output, manifest):
         if check.hexdigest() != digest:
             sys.exit(f'Media checksum mismatch: {name}')
 
+def release_assets(work, folder):
+    """Optional off-site downloads must belong to this repository's releases."""
+    if 'release' not in work:
+        return {}
+    info = work['release']
+    if not isinstance(info,dict) or not re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,95}',info.get('tag','')):
+        sys.exit(f'Invalid release tag for {folder.name}')
+    files = info.get('files')
+    if not isinstance(files,dict) or not files:
+        sys.exit(f'Empty release manifest for {folder.name}')
+    eligible = {work['project'], work['original'], *(d['file'] for d in work.get('downloads',[]))}
+    onsite = {work['video'], work.get('interactive'), work.get('captions'), *work['images'], *work.get('segmented',{})}
+    for name,size in files.items():
+        if (name not in eligible or name in onsite or (folder/name).exists()
+            or not re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9._-]*',name)
+            or type(size) is not int or not 0 < size < 2**31):
+            sys.exit(f'Invalid release asset for {folder.name}: {name}')
+    return files
+
 works = []
 for folder in sorted((root/'works').iterdir()):
     if folder.name.startswith('.'): continue
@@ -40,10 +59,14 @@ for folder in sorted((root/'works').iterdir()):
         assert not path.is_symlink(), path
     for item in w.get('downloads', []):
         assert isinstance(item['label'],str) and item['label'].strip()
+    released = release_assets(w,folder)
+    if 'captions' in w:
+        assert re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9._-]*[.]vtt',w['captions'])
+        assert (folder/w['captions']).is_file()
     for file in [item['file'] for item in w.get('downloads', [])] + [w['video'], w['original'], w['project'], *w['images']] + ([w['interactive']] if w.get('interactive') else []):
         assert all(re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9._-]*',segment) for segment in file.split('/')), file
         assert file!='index.html', file
-        if file not in w.get('segmented',{}):
+        if file not in w.get('segmented',{}) and file not in released:
             assert (folder/file).is_file() and (folder/file).stat().st_size, file
     assert not (folder/'index.html').exists(), 'index.html is generated; use scene.html for your experience'
     w['slug']=folder.name
@@ -102,9 +125,15 @@ body=f'''<section class="hero"><div class="art">{images}</div><div class="shell 
 <video controls playsinline preload="none" poster="{w['url']+w['images'][0]}" src="{w['url']+w['video']}"></video></dialog>'''
 (dest/'index.html').write_text(page(body,'AI 三维数字作品展览馆',w['intro']))
 def download(w,file,label):
-    size=(w['path']/file).stat().st_size
+    release=w.get('release',{})
+    if file in release.get('files',{}):
+        size=release['files'][file]
+        href=f"https://github.com/Micro-Xbox/ai-3d-gallery/releases/download/{release['tag']}/{file}"
+    else:
+        size=(w['path']/file).stat().st_size
+        href=file
     value=f'{size/1e6:.1f} MB' if size>=1e6 else f'{size/1e3:.0f} KB'
-    return f'<a download class="file" href="{file}">{e(label)} <small>{Path(file).suffix[1:].upper()} · {value}</small>{icon("download")}</a>'
+    return f'<a download class="file" href="{e(href)}">{e(label)} <small>{Path(file).suffix[1:].upper()} · {value}</small>{icon("download")}</a>'
 for w in works:
     out=dest/w['url']
     if w.get('segmented'):
@@ -114,6 +143,7 @@ for w in works:
     else:
         shutil.copytree(w['path'],out)
     inter=w.get('interactive')
+    track=f'<track kind="subtitles" src="{w["captions"]}" srclang="en" label="English">' if w.get('captions') else ''
     mode=f'<button id="live" aria-pressed="false">{icon("cube")} 交互体验</button>' if inter else ''
     alt=f'<a class="solo" href="{inter}" target="_blank" rel="noopener">独立打开 {icon("diag")}</a>' if inter else ''
     stills=''.join(f'<a href="{img}" target="_blank" rel="noopener"><img loading="lazy" src="{img}" alt="{e(w["title"])} · 剧照 {i+1}"></a>' for i,img in enumerate(w['images']))
@@ -122,7 +152,7 @@ for w in works:
     <div class="titlerow"><h1>{e(w['title'])}</h1><small>{e(w['english'])}</small></div>
     <div id="viewer"><div class="bar"><button id="film" aria-pressed="true">{icon('play')} 影片</button>{mode}
     {alt}<button id="full" aria-label="全屏" title="全屏">{icon('full')}<span>全屏</span></button></div>
-    <div class="media"><video playsinline controls preload="metadata" poster="{w['images'][0]}" src="{w['video']}"></video></div></div>
+    <div class="media"><video playsinline controls preload="metadata" poster="{w['images'][0]}" src="{w['video']}">{track}</video></div></div>
     <div class="spec">{e(w['duration'])} &nbsp; · &nbsp; {e(w['format'])}</div>
     <div class="details"><section><small>EXHIBIT &nbsp; / &nbsp; {w['id']}</small>
     <h2>作品说明</h2><p>{e(w['description'])}</p><p class="tech">{tags(w)}</p></section>

@@ -1,8 +1,8 @@
 # 弧光 · ARC GALLERY
 
-[展厅](https://micro-xbox.github.io/ai-3d-gallery/) · [九十秒以内](https://micro-xbox.github.io/ai-3d-gallery/works/sub-90/) · [潮騒](https://micro-xbox.github.io/ai-3d-gallery/works/shiosai/) · [光子环](https://micro-xbox.github.io/ai-3d-gallery/works/photon-orbit/)
+[展厅](https://micro-xbox.github.io/ai-3d-gallery/) · [苍穹对决](https://micro-xbox.github.io/ai-3d-gallery/works/skyfall/) · [九十秒以内](https://micro-xbox.github.io/ai-3d-gallery/works/sub-90/) · [潮騒](https://micro-xbox.github.io/ai-3d-gallery/works/shiosai/) · [光子环](https://micro-xbox.github.io/ai-3d-gallery/works/photon-orbit/)
 
-站点仅依赖 GitHub Pages 托管的静态文件。Python 3.10+ 标准库生成页面。GitHub Actions 在每次推送至 main 时构建并发布。拉取请求只做构建检查。
+在线浏览、播放和交互使用 GitHub Pages 的静态文件。大型项目下载使用同一仓库的 GitHub Releases。Python 3.10+ 标准库生成页面。GitHub Actions 在每次推送至 main 时构建并发布。拉取请求只做构建检查。
 
 ## 新增作品
 
@@ -29,3 +29,9 @@ python3 -m http.server 8080 --directory _site
 可选 downloads 列表支持补充工程说明、分层文件等下载项。每项包含 file 和 label，可参考 works/shiosai/work.json。
 
 《九十秒以内》的完整下载版超过 Git 单文件限制，存放于 works/sub-90/_parts。work.json 的 segmented 字段以成片文件名为键、原始 MP4 的 SHA-256 为值。构建时按从 000.part 开始的顺序合并，并校验完整文件。GitHub Pages 实际提供可拖动、可直接下载的单个 MP4。网页播放版使用相同帧率、画幅与片长，降低网络流量。
+
+## 004 · 苍穹对决
+
+两架飞机可在本地独立拆解。iPhone 和 iPad 建议用 Safari 打开[独立机库](https://micro-xbox.github.io/ai-3d-gallery/works/skyfall/Skyfall.html)。[展页](https://micro-xbox.github.io/ai-3d-gallery/works/skyfall/)内含影片、剧照和下载。原版影片、Blender 工程、两架 GLB、4K 原图和源码包保存在[同名发行版](https://github.com/Micro-Xbox/ai-3d-gallery/releases/tag/skyfall-004-v1)。
+
+为了保留旧作和 Pages 的体积余量，后续作品可以把大文件附加到本仓库独立的发行版。先上传并核对发行附件，再在 work.json 添加 release 对象。tag 为发行标签，files 对象由附件 basename 到正整数字节数构成。播放器、交互网页、图片和可选英文字幕 captions 仍须位于作品目录。仅下载项解析到 GitHub Releases。发布后请保留原标签和附件，更新工程时另用新编号。提交前检查 _site 总体积。

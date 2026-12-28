@@ -1,0 +1,74 @@
+{
+  "number": 4,
+  "title": "苍穹对决",
+  "english": "SKYFALL",
+  "intro": "北境上空，F-35A 与 Su-57 穿云交锋。输的人请早餐。",
+  "description": "雨刚停，鸢和渡鸦从同一条跑道升空。两人立下赌约，谁先在演训中给对方留下两次标记，谁就赢得一顿早餐。01:01 起，Su-57 突然昂首，F-35A 从旁掠过，接一记滚转。切到交互体验，可分别拆解两架飞机、查看发动机，或进入座舱试用每架飞机的 63 个控件。拖动动力杆，留意右上角的喷口变化。全片由程序建模、逐帧渲染，配有原创音乐与合成对白。座舱布局、内部结构和飞行数据均为艺术创作。",
+  "technology": [
+    "Three.js",
+    "Embree 4",
+    "Blender"
+  ],
+  "duration": "02:40",
+  "format": "1920 × 1080 · 60 FPS · 立体声",
+  "images": [
+    "Wingmen.webp",
+    "Kite-Instruments.webp",
+    "Rook-Instruments.webp",
+    "Cold-Light.webp",
+    "Twin-Spools.webp",
+    "Cobra.webp",
+    "The-Inlet.webp",
+    "Gold.webp"
+  ],
+  "video": "Skyfall-Stream.mp4",
+  "original": "Skyfall.mp4",
+  "interactive": "Skyfall.html",
+  "captions": "Skyfall.en.vtt",
+  "project": "Skyfall.blend",
+  "project_label": "双机与完整动画工程",
+  "downloads": [
+    {
+      "file": "Skyfall-Stream.mp4",
+      "label": "移动播放版"
+    },
+    {
+      "file": "F-35A.glb",
+      "label": "F-35A 独立模型"
+    },
+    {
+      "file": "Su-57.glb",
+      "label": "Su-57 独立模型"
+    },
+    {
+      "file": "Skyfall-4K.zip",
+      "label": "八张 4K 原图"
+    },
+    {
+      "file": "Skyfall-Source.zip",
+      "label": "完整源码、字幕与声音分轨"
+    },
+    {
+      "file": "Skyfall-Post.zip",
+      "label": "成片分段导出脚本"
+    },
+    {
+      "file": "Guide.md",
+      "label": "操作与制作说明"
+    }
+  ],
+  "release": {
+    "tag": "skyfall-004-v1",
+    "files": {
+      "Skyfall.mp4": 289521731,
+      "Skyfall.blend": 108978695,
+      "F-35A.glb": 30174820,
+      "Su-57.glb": 33373020,
+      "Skyfall-4K.zip": 62650290,
+      "Skyfall-Source.zip": 141949542
+    }
+  },
+  "segmented": {
+    "Skyfall-Stream.mp4": "226596591fb4671357c0de1a8b9bfe80142027d169835a2237e6ecbb3f99ffed"
+  }
+}
